@@ -1,0 +1,12 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    # Host network -> cloudflared reaches other containers via localhost:<port>.
+    # In the Cloudflare dashboard, point each Public Hostname route at
+    # http://localhost:<port>. cloudflared is outbound-only, so host mode is safe.
+    network_mode: host
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
